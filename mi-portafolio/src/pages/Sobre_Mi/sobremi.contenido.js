@@ -31,5 +31,12 @@ export const DIBUJOS_SOBRE_MI = [
     y: '41.0%',
     alto: '25%'
   },
-  { id: 'p_1', nombre: 'P_1', archivo: '/dibujos/P_1.PNG', x: '80.5%', y: '35.1%' }
+  { id: 'p_1', nombre: 'P_1', archivo: '/dibujos/P_1.PNG', x: '80.5%', y: '35.1%' },
+  {
+    id: 'st_01',
+    nombre: 'ST_01',
+    archivo: '/dibujos/ST_01.PNG',
+    x: '0%',
+    y: '0%'
+  }
 ];
