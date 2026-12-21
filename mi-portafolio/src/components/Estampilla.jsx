@@ -56,10 +56,18 @@ function calcularCajaDesdeBG(rutaArchivo) {
   });
 }
 
-export default function EstampillaItem({ dibujo, srcFinal, zIndex, lienzoRef, onHoverChange, onFrente }) {
+export default function EstampillaItem({
+  dibujo,
+  srcFinal,
+  zIndex,
+  lienzoRef,
+  onHoverChange,
+  onFrente
+}) {
   const [expandido, setExpandido] = useState(false);
   const [cajaAuto, setCajaAuto] = useState(() => cacheCajas[dibujo.archivo] || null);
   const inicioClickRef = useRef({ x: 0, y: 0 });
+  const huboDragRef = useRef(false);
   const elementoRef = useRef(null);
 
   useEffect(() => {
@@ -75,17 +83,18 @@ export default function EstampillaItem({ dibujo, srcFinal, zIndex, lienzoRef, on
 
   const manejarPointerDown = (e) => {
     inicioClickRef.current = { x: e.clientX, y: e.clientY };
+    huboDragRef.current = false;
     sonarPop();
     onFrente(dibujo.id);
   };
 
-  const manejarPointerUp = (e) => {
+  const manejarClick = (e) => {
     const distancia = Math.hypot(
       e.clientX - inicioClickRef.current.x,
       e.clientY - inicioClickRef.current.y
     );
 
-    if (distancia < 6) {
+    if (!huboDragRef.current && distancia < 6) {
       if (dibujo.link) {
         window.open(dibujo.link, '_blank', 'noopener,noreferrer');
       } else if (dibujo.expandible) {
@@ -94,10 +103,19 @@ export default function EstampillaItem({ dibujo, srcFinal, zIndex, lienzoRef, on
     }
   };
 
-const manejarDragEnd = () => {
+  const manejarDragStart = () => {
+    huboDragRef.current = true;
+  };
+
+  const manejarDragEnd = () => {
+    setTimeout(() => {
+      huboDragRef.current = false;
+    }, 0);
+
     if (!lienzoRef?.current || !elementoRef.current) return;
     const rectLienzo = lienzoRef.current.getBoundingClientRect();
     const rectItem = elementoRef.current.getBoundingClientRect();
+    const escalaActual = expandido ? (dibujo.escalaExpandida || 1.5) : 1;
     const xPct = (((rectItem.left - rectLienzo.left) / rectLienzo.width) * 100).toFixed(1);
     const yPct = (((rectItem.top - rectLienzo.top) / rectLienzo.height) * 100).toFixed(1);
     const altoPct = (((rectItem.height / escalaActual) / rectLienzo.height) * 100).toFixed(1);
@@ -133,8 +151,9 @@ const manejarDragEnd = () => {
       onPointerEnter={() => onHoverChange?.(dibujo.id)}
       onPointerLeave={() => onHoverChange?.(null)}
       onPointerDown={manejarPointerDown}
-      onPointerUp={manejarPointerUp}
+      onDragStart={manejarDragStart}
       onDragEnd={manejarDragEnd}
+      onClick={manejarClick}
     >
       <img src={srcFinal || dibujo.archivo} alt={dibujo.nombre} />
     </motion.div>

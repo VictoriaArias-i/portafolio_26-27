@@ -1,11 +1,21 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion, useMotionValue } from 'framer-motion';
 import { sonarPop } from '../utils/data/sonidos';
 
-export default function CapaFullCanvas({ dibujo, zIndex, activa, enArrastre, onFrente, onDragState, onRegistrarMapa }) {
+export default function CapaFullCanvas({
+  dibujo,
+  zIndex,
+  activa,
+  enArrastre,
+  onFrente,
+  onDragState,
+  onRegistrarMapa
+}) {
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const [centro, setCentro] = useState('50% 50%');
+  const inicioClickRef = useRef({ x: 0, y: 0 });
+  const huboDragRef = useRef(false);
 
   useEffect(() => {
     const img = new Image();
@@ -41,11 +51,23 @@ export default function CapaFullCanvas({ dibujo, zIndex, activa, enArrastre, onF
 
       onRegistrarMapa(dibujo.id, { data, w, h, x, y });
     };
-  }, [dibujo.archivo, dibujo.id]);
+  }, [dibujo.archivo, dibujo.id, onRegistrarMapa, x, y]);
+
+  const manejarClick = (e) => {
+    if (!dibujo.link) return;
+    const distancia = Math.hypot(
+      e.clientX - inicioClickRef.current.x,
+      e.clientY - inicioClickRef.current.y
+    );
+
+    if (!huboDragRef.current && distancia < 6) {
+      window.open(dibujo.link, '_blank', 'noopener,noreferrer');
+    }
+  };
 
   return (
     <motion.div
-      className={`capa-completa ${activa ? 'en-hover' : ''}`}
+      className={`capa-completa ${activa ? 'en-hover' : ''} ${dibujo.link ? 'con-link' : ''}`}
       style={{
         x,
         y,
@@ -57,12 +79,23 @@ export default function CapaFullCanvas({ dibujo, zIndex, activa, enArrastre, onF
       dragMomentum={false}
       animate={activa ? { scale: 1.03, rotate: -1 } : { scale: 1, rotate: 0 }}
       transition={{ type: 'spring', stiffness: 300, damping: 22 }}
-      onPointerDown={() => {
+      onPointerDown={(e) => {
+        inicioClickRef.current = { x: e.clientX, y: e.clientY };
+        huboDragRef.current = false;
         sonarPop();
         onFrente(dibujo.id);
       }}
-      onDragStart={() => onDragState(dibujo.id)}
-      onDragEnd={() => onDragState(null)}
+      onDragStart={() => {
+        huboDragRef.current = true;
+        onDragState(dibujo.id);
+      }}
+      onDragEnd={() => {
+        onDragState(null);
+        setTimeout(() => {
+          huboDragRef.current = false;
+        }, 0);
+      }}
+      onClick={manejarClick}
     >
       <img src={dibujo.archivo} alt={dibujo.nombre} />
     </motion.div>
