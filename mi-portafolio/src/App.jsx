@@ -3,8 +3,10 @@ import BarraPestanas from './components/BarraPest';
 import BotonMovible from './components/BotonMov';
 import Inicio from './pages/Inicio/Inicio';
 import SobreMi from './pages/Sobre_Mi/SobreMi';
+import Personaje01 from './pages/Personaje01/personaje01.jsx';
 import { DIBUJOS } from './pages/Inicio/inicio.contenido';
 import { DIBUJOS_SOBRE_MI } from './pages/Sobre_Mi/sobremi.contenido';
+import { DIBUJOS_PERSONAJE_01 } from './pages/Personaje01/personaje01.js';
 import { PESTANAS_PATRON, BOTONES_UI, MUSICA_ARCHIVO } from './utils/data/contenido';
 import { MUSICA_FONDO, sonarOrdenar } from './utils/data/sonidos';
 import { generarRecortes } from './utils/recortarImg';
@@ -40,6 +42,7 @@ export default function App() {
       ...PESTANAS_PATRON.map((p) => p.archivo),
       ...DIBUJOS.filter((d) => !d.capaCompleta).map((d) => d.archivo),
       ...DIBUJOS_SOBRE_MI.map((d) => d.archivo),
+      ...DIBUJOS_PERSONAJE_01.map((d) => d.archivo),
       BOTONES_UI.reverse.archivo
     ];
 
@@ -90,6 +93,14 @@ export default function App() {
 
         {vistaActiva === 'sobre-mi' && (
           <SobreMi
+            lienzoRef={lienzoRef}
+            recortes={recortes}
+            resetKey={resetKey}
+          />
+        )}
+
+        {vistaActiva === 'personaje-01' && (
+          <Personaje01
             lienzoRef={lienzoRef}
             recortes={recortes}
             resetKey={resetKey}

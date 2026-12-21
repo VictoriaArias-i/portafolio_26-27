@@ -36,7 +36,7 @@ export const DIBUJOS_SOBRE_MI = [
     id: 'st_01',
     nombre: 'ST_01',
     archivo: '/dibujos/ST_01.PNG',
-    x: '0%',
-    y: '0%'
+    x: '6%',
+    y: '57%'
   }
 ];

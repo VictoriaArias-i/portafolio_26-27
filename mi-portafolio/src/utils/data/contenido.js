@@ -23,7 +23,7 @@ export const BOTONES_UI = {
 export const PESTANAS_PATRON = [
   { id: 'tab-1', nombre: 'Pestana_Verde_1', archivo: '/dibujos/List_V.PNG', left: '-1.8%', vista: 'inicio' },
   { id: 'tab-2', nombre: 'Pestana_Morada_1', archivo: '/dibujos/List_M.PNG', left: '12.6%', vista: 'sobre-mi' },
-  { id: 'tab-3', nombre: 'Pestana_Verde_2', archivo: '/dibujos/List_V.PNG', left: '27.0%' },
+  { id: 'tab-3', nombre: 'Pestana_Verde_2', archivo: '/dibujos/List_V.PNG', left: '27.0%', vista: 'personaje-01' },
   { id: 'tab-4', nombre: 'Pestana_Morada_2', archivo: '/dibujos/List_M.PNG', left: '41.4%' },
   { id: 'tab-5', nombre: 'Pestana_Verde_3', archivo: '/dibujos/List_V.PNG', left: '55.8%' }
 ];
