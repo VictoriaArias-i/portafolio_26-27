@@ -90,6 +90,7 @@ export default function EstampillaItem({
   const esInteractivo = Boolean(dibujo.link || dibujo.expandible);
 
   const manejarPointerDown = (e) => {
+    e.stopPropagation();
     inicioClickRef.current = { x: e.clientX, y: e.clientY };
     huboDragRef.current = false;
     sonarPop();
@@ -146,10 +147,12 @@ export default function EstampillaItem({
         top: posY || '0%',
         height: altoFinal || 'auto',
         visibility: listo ? 'visible' : 'hidden',
+        pointerEvents: listo ? 'auto' : 'none',
         zIndex: expandido ? 45 : zIndex
       }}
       drag
       dragConstraints={lienzoRef}
+      dragElastic={0}
       dragMomentum={false}
       animate={{ scale: escalaActual, rotate: 0 }}
       whileHover={expandido ? { scale: escalaActual * 1.02 } : { scale: 1.04, rotate: -1.5 }}

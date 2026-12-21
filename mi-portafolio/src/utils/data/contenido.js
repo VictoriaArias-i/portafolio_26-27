@@ -5,7 +5,7 @@ export const BOTONES_UI = {
     id: 'btn-reverse',
     nombre: 'Reverse',
     archivo: '/dibujos/Reverse.PNG',
-    x: '7%',
+    x: '9%',
     y: '6.5%',
     ancho: '3.0%'
   },

@@ -26,8 +26,8 @@ export default function Inicio({ lienzoRef, recortes, resetKey }) {
 
   useEffect(() => {
     const manejarMove = (e) => {
-      if (capaArrastrando || itemNormalHover || !lienzoRef.current) {
-        if (capaHover) setCapaHover(null);
+      if (e.buttons !== 0 || capaArrastrando || itemNormalHover || !lienzoRef.current) {
+        if (capaHover && !capaArrastrando) setCapaHover(null);
         return;
       }
 
