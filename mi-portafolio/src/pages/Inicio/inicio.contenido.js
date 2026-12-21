@@ -1,8 +1,8 @@
 export const DIBUJOS = [
   {
     id: 'c1',
-    nombre: 'C_1',
-    archivo: '/dibujos/C_1.png',
+    nombre: 'c_1',
+    archivo: '/dibujos/c_1.png',
     capaCompleta: false,
     x: '26%',
     y: '67%',
