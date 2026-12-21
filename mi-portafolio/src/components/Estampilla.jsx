@@ -170,6 +170,8 @@ export default function EstampillaItem({
           href={dibujo.link}
           target="_blank"
           rel="noopener noreferrer"
+          draggable={false}
+          onDragStart={(e) => e.preventDefault()}
           onClick={manejarClickEnlace}
           style={{ display: 'block', width: '100%', height: '100%' }}
         >
