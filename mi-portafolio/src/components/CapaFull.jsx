@@ -53,17 +53,18 @@ export default function CapaFullCanvas({
     };
   }, [dibujo.archivo, dibujo.id, onRegistrarMapa, x, y]);
 
-  const manejarClick = (e) => {
-    if (!dibujo.link) return;
+  const manejarClickEnlace = (e) => {
     const distancia = Math.hypot(
       e.clientX - inicioClickRef.current.x,
       e.clientY - inicioClickRef.current.y
     );
-
-    if (!huboDragRef.current && distancia < 6) {
-      window.open(dibujo.link, '_blank', 'noopener,noreferrer');
+    if (huboDragRef.current || distancia >= 6) {
+      e.preventDefault();
+      e.stopPropagation();
     }
   };
+
+  const imagen = <img src={dibujo.archivo} alt={dibujo.nombre} draggable={false} />;
 
   return (
     <motion.div
@@ -95,9 +96,20 @@ export default function CapaFullCanvas({
           huboDragRef.current = false;
         }, 0);
       }}
-      onClick={manejarClick}
     >
-      <img src={dibujo.archivo} alt={dibujo.nombre} />
+      {dibujo.link ? (
+        <a
+          href={dibujo.link}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={manejarClickEnlace}
+          style={{ display: 'block', width: '100%', height: '100%' }}
+        >
+          {imagen}
+        </a>
+      ) : (
+        imagen
+      )}
     </motion.div>
   );
 }

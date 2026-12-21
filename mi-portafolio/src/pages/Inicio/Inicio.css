@@ -1,3 +1,19 @@
 .lienzo-fondo.pagina-inicio {
   background-image: url('/dibujos/BG.PNG');
 }
+
+.estampilla-movible.con-link,
+.estampilla-movible.con-link a,
+.capa-completa.con-link,
+.capa-completa.con-link a {
+  cursor: pointer;
+}
+
+.estampilla-movible img,
+.capa-completa img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}

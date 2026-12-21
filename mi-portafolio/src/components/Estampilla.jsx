@@ -81,6 +81,14 @@ export default function EstampillaItem({
     };
   }, [dibujo.archivo, dibujo.x, dibujo.y, dibujo.alto]);
 
+  const posX = dibujo.x ?? cajaAuto?.x;
+  const posY = dibujo.y ?? cajaAuto?.y;
+  const altoFinal = dibujo.alto ?? cajaAuto?.alto;
+  const listo = Boolean(posX && posY && altoFinal);
+
+  const escalaActual = expandido ? (dibujo.escalaExpandida || 1.5) : 1;
+  const esInteractivo = Boolean(dibujo.link || dibujo.expandible);
+
   const manejarPointerDown = (e) => {
     inicioClickRef.current = { x: e.clientX, y: e.clientY };
     huboDragRef.current = false;
@@ -88,18 +96,24 @@ export default function EstampillaItem({
     onFrente(dibujo.id);
   };
 
-  const manejarClick = (e) => {
+  const esClicLimpio = (e) => {
     const distancia = Math.hypot(
       e.clientX - inicioClickRef.current.x,
       e.clientY - inicioClickRef.current.y
     );
+    return !huboDragRef.current && distancia < 6;
+  };
 
-    if (!huboDragRef.current && distancia < 6) {
-      if (dibujo.link) {
-        window.open(dibujo.link, '_blank', 'noopener,noreferrer');
-      } else if (dibujo.expandible) {
-        setExpandido((prev) => !prev);
-      }
+  const manejarClickEnlace = (e) => {
+    if (!esClicLimpio(e)) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  };
+
+  const manejarClickContenedor = (e) => {
+    if (!dibujo.link && dibujo.expandible && esClicLimpio(e)) {
+      setExpandido((prev) => !prev);
     }
   };
 
@@ -115,20 +129,13 @@ export default function EstampillaItem({
     if (!lienzoRef?.current || !elementoRef.current) return;
     const rectLienzo = lienzoRef.current.getBoundingClientRect();
     const rectItem = elementoRef.current.getBoundingClientRect();
-    const escalaActual = expandido ? (dibujo.escalaExpandida || 1.5) : 1;
     const xPct = (((rectItem.left - rectLienzo.left) / rectLienzo.width) * 100).toFixed(1);
     const yPct = (((rectItem.top - rectLienzo.top) / rectLienzo.height) * 100).toFixed(1);
     const altoPct = (((rectItem.height / escalaActual) / rectLienzo.height) * 100).toFixed(1);
     console.log(`Posición de ${dibujo.nombre} -> x: '${xPct}%', y: '${yPct}%', alto: '${altoPct}%'`);
   };
 
-  const posX = dibujo.x ?? cajaAuto?.x;
-  const posY = dibujo.y ?? cajaAuto?.y;
-  const altoFinal = dibujo.alto ?? cajaAuto?.alto;
-  const listo = Boolean(posX && posY && altoFinal);
-
-  const escalaActual = expandido ? (dibujo.escalaExpandida || 1.5) : 1;
-  const esInteractivo = Boolean(dibujo.link || dibujo.expandible);
+  const imagen = <img src={srcFinal || dibujo.archivo} alt={dibujo.nombre} draggable={false} />;
 
   return (
     <motion.div
@@ -153,9 +160,21 @@ export default function EstampillaItem({
       onPointerDown={manejarPointerDown}
       onDragStart={manejarDragStart}
       onDragEnd={manejarDragEnd}
-      onClick={manejarClick}
+      onClick={manejarClickContenedor}
     >
-      <img src={srcFinal || dibujo.archivo} alt={dibujo.nombre} />
+      {dibujo.link ? (
+        <a
+          href={dibujo.link}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={manejarClickEnlace}
+          style={{ display: 'block', width: '100%', height: '100%' }}
+        >
+          {imagen}
+        </a>
+      ) : (
+        imagen
+      )}
     </motion.div>
   );
 }
